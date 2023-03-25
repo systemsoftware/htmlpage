@@ -1,0 +1,108 @@
+<head><title>Upload</title></head>
+<style>
+body{
+background-color: gray;
+}
+
+*{
+color: black;
+text-align: center;
+font-family: Arial, Helvetica, sans-serif;
+}
+
+button, input[type="file"]{
+color: black;
+text-decoration: none;
+
+border:none;
+padding: 5px;
+padding-left: 10px;
+padding-right: 10px;
+font-size: small;
+}
+
+input[type="text"], input[type="password"], #search{
+background: none;
+border: 1px solid black;
+border-radius: 10px;
+outline: none;
+cursor: pointer;
+}
+
+input{
+  width: 30%;
+}
+
+div{
+ 
+  float: left;
+}
+
+iframe{
+  overflow: scroll !important;
+}
+
+</style>
+<div style="background-color: rgb(194, 194, 194); border-radius: 15px;
+width: 10%;
+padding: 10px;  z-index: 100;"><label style="font-size: large; text-align: left !important; padding: 2px;">HTML PAGE</label></div>
+<div style=" background: none;
+width: 70%;
+padding: 10px; z-index: 100 !important;">
+
+<input id="search">
+<a id="sb" style="text-align: center; cursor: pointer;">Search</a>
+</div>
+<br><Br><br>
+
+
+   <form method="post" action="/uploading" id="form" enctype="multipart/form-data">
+        <h2>Upload your page</h2>
+        <label>Want to delete your page? <a href="/delete">Click here</a></label><br><br>
+   <label for="u">Username</label>   <input id="u" type="text" name="username">
+   <bR><Br>
+ <label for="p">Password</label>     <input id="p" type="password" name="password">
+        <br><Br>
+            <label for="upload">HTML File</label>
+
+<input accept=".html" style="background:none;" id="upload" type="file" name="file" /> 
+<br><br><Br><button id="sb">Submit</button>
+<br><br>
+
+
+      </form>
+      <br>
+<label>Your page will be visible at whatever username you choose</label>
+
+<br><BR><br><br><BR><br>
+<iframe src="./nopreview.html" style="width: 98%; height: 500px; border: none; border-radius: 10px;" id="prev">
+No Preview
+</iframe>
+<a target="_" style="visibility: hidden;" id="prevTab">Open preview in new tab</a>
+    <br>
+
+
+
+
+<script>
+document.getElementById('upload').onchange = () => {
+if(document.getElementById('upload').files[0]){
+  const reader = new FileReader()
+
+  reader.addEventListener("load", () => {
+    document.getElementById('prev').src = reader.result
+    document.getElementById('prevTab').style.visibility = 'visible' 
+document.getElementById('prevTab').href = window.URL.createObjectURL(document.getElementById('upload').files[0]);
+
+  }, false)
+
+    reader.readAsDataURL(document.getElementById('upload').files[0])
+}
+
+document.getElementById('prev').style.setProperty('resize','both','important')
+
+}
+document.getElementById('sb').onclick = () => {
+location = '/s/' + document.getElementById("search").value
+}
+</script>

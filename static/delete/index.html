@@ -1,0 +1,100 @@
+<head><title>Delete</title></head>
+<style>
+body{
+background-color: gray;
+}
+
+*{
+color: black;
+text-align: center;
+font-family: Arial, Helvetica, sans-serif;
+}
+
+button, input[type="file"]{
+color: black;
+text-decoration: none;
+
+border:none;
+padding: 5px;
+padding-left: 10px;
+padding-right: 10px;
+font-size: small;
+}
+
+input[type="text"], input[type="password"], #search{
+background: none;
+border: 1px solid black;
+border-radius: 10px;
+outline: none;
+cursor: pointer;
+}
+
+input{
+  width: 30%;
+}
+
+div{
+ 
+  float: left;
+}
+
+
+.a{
+color: black;
+text-decoration: none;
+font-size: large;
+text-align: center !important;
+}
+
+</style>
+<div style="background-color: rgb(194, 194, 194); border-radius: 15px;
+width: 10%;
+padding: 10px;  z-index: 100;"><a href="/" style="font-size: large; text-align: left !important; padding: 2px; color: black; text-decoration: none;">HTML PAGE</a></div>
+
+
+
+    <div style="z-index: 5; position: fixed; width: 100%; height:120vh;
+    text-align: center; background: none;">
+    <div style="position: fixed; width: 100%;
+    top: 50%;
+    left: 50%;
+    -ms-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);">
+    
+    
+    <h2 id="txt">Delete your page</h2>
+    <label>Want to change your page? <a href="/">Click here</a></label><br><br>
+<label for="u">Username</label>   <input id="u" type="text" name="username">
+<bR><Br>
+<label for="p">Password</label>     <input id="p" type="password" name="password">
+<br><br>
+ </label> <input id="fun"  style="width: 1.5%; cursor:pointer;" type="checkbox"> <label for="fun">Only delete file? </label> <a href="javascript:void(0)" style="text-decoration: underline; cursor:pointer;" onclick="alert('Checking only delete file keeps your username tied to your password but will return a 404 error if you attempt to access your page')">What does this mean?</a>
+</label> 
+<br><br>
+<input id="un"  style="width: 1.5%; cursor:pointer;" type="checkbox"> <label for="un">I understand that this change is immediate and irreversible</label> 
+        <br><br>
+        <button id="conf">Confirm</button>
+    
+    </div>
+    </div>
+    
+
+
+<script>
+document.getElementById('conf').onclick = () => {
+if(document.getElementById('un').checked == true){
+    console.log(document.getElementById('fun').checked)
+fetch('/' + document.getElementById('u').value,{method:"DELETE",headers:{password:document.getElementById('p').value,file_only:document.getElementById('fun').checked}}).then(d => {
+d.json().then(dd => {
+    if(!dd.code){return console.log('no code!')}
+if(dd.code == 200){
+alert("Deleted!")
+}else{
+alert(dd.code)
+}
+})
+})
+}else {alert('You must check that you understand the consequences')}
+}
+
+</script>

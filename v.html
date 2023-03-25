@@ -1,0 +1,12 @@
+<script>
+
+let num = parseInt(location.search.replace('?count=',''))
+
+if(!num){
+num = Math.ceil(Math.random() * 50 + 5)
+}
+
+for (const file of fetch("/getall")){
+console.log(file)
+}
+</script>

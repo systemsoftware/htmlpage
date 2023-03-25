@@ -1,0 +1,93 @@
+<head><title>Search</title></head>
+<style>
+body{
+background-color: gray;
+}
+
+*{
+color: black;
+text-align: center;
+font-family: Arial, Helvetica, sans-serif;
+}
+button, input[type="file"]{
+color: black;
+text-decoration: none;
+
+border:none;
+padding: 5px;
+padding-left: 10px;
+padding-right: 10px;
+font-size: small;
+}
+
+input[type="text"], input[type="password"], #search{
+background: none;
+border: 1px solid black;
+border-radius: 10px;
+outline: none;
+cursor: pointer;
+}
+
+input{
+  width: 30%;
+}
+
+div{
+ 
+  float: left;
+}
+
+
+.a{
+color: black;
+text-decoration: none;
+font-size: large;
+text-align: center !important;
+}
+
+</style>
+<div style="background-color: rgb(194, 194, 194); border-radius: 15px;
+width: 10%;
+padding: 10px;  z-index: 100;"><a href="/" style="font-size: large; text-align: left !important; padding: 2px; color: black; text-decoration: none;">HTML PAGE</a></div>
+<div style=" background: none;
+width: 70%;
+padding: 10px; z-index: 100 !important;">
+
+<input id="search">
+<a id="sb" style="text-align: center; cursor: pointer;">New Search</a>
+</div>
+<br><Br><br>
+
+
+        <h2 id="sr">Search Results</h2>
+        <div id="res" style="width: 100%;">
+
+        </div>
+
+
+
+<script>
+const term = location.pathname.replace('/s/','')
+
+fetch(`/s/${term}/json`).then(data => {
+data.json().then(d => {
+if(d.length == 0){ document.getElementById('sr').innerHTML = 'No Search Results' }
+d.forEach(e => {
+    const resA = document.createElement("a")
+    resA.className = 'a'
+    resA.innerHTML = e
+    resA.href = '/' + e
+
+    document.getElementById('res').appendChild(resA)
+    document.getElementById('res').appendChild(document.createElement("br"))
+    document.getElementById('res').appendChild(document.createElement("br"))
+})
+})
+})
+
+
+document.getElementById('sb').onclick = () => {
+location = '/s/' + document.getElementById("search").value
+}
+
+</script>

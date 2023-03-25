@@ -1,0 +1,181 @@
+<head>
+ <meta name="viewport" content="width=device-width, initial-scale=1"> 
+ <title>CoolStone ID Profile</title>
+ <link rel="icon" href="https://files.coolstone.ml/logos/current/logo.png">
+</head>
+
+<style>
+
+html{
+background-color: gray;
+font-family: 'Trebuchet MS';
+}
+
+.linkimg {
+
+   max-width: 5%;
+}
+
+#links, #links a{
+color: black !important;
+text-decoration: none;
+}
+
+a{
+color: black;
+}
+
+
+#wrapper {
+    width: 100%;
+    height: 50vh;
+    overflow: hidden; 
+}
+#first {
+    width: 20%;
+    background: none;
+    float:left;
+    height: 50vh;
+}
+#second {
+    width: 70%;
+background-color: rgb(167, 167, 167);
+border-radius: 5px;
+height: 50vh;
+    overflow: scroll; 
+}
+</style>
+
+<div id="profile" style="z-index: 5; position: fixed; width: 100%; height:120vh;
+text-align: center; background: none; width:100%; height: 100%;">
+<div id="content" style="position: fixed; width: 50%;
+top: 50%;
+left: 50%;
+-ms-transform: translate(-50%, -50%);
+transform: translate(-50%, -50%); width: 100%;">
+<div id="wrapper">
+    <div  id="first"> <br><br><br> <a href="#a">About me</a><br><Br><a href="#l">Links</a><br><br> <a href="#c">Contact</a> <br><br>  </div> 
+        <div id="second">  
+            <Br>
+                <img style="width: 10%;" id="avatar"><br>
+            <label id="u2" style="font-size: xx-large;">Name</label>             
+            <div id="about">
+                <Br><br>
+                <label id="hire"></label>
+                <br>
+<br>
+        
+                <p id="bio">bio</p> 
+            </div>
+
+        <div id="links" > <br><Br>   </div>
+       
+        <div id="contact" > <br><br></div>
+    </div>
+        
+</div>
+
+<br>
+
+</div>
+</div>
+
+
+<script>
+
+class Link {
+constructor (u,name,icn){
+    const i = document.createElement('img')
+const t = document.createElement('a')
+t.href = u
+t.target = '_'
+t.innerHTML = name ? name : new URL(u).hostname + ' '
+i.src = icn ? icn : 'https://www.google.com/s2/favicons?domain=' + u
+
+i.className = 'linkimg'
+
+document.getElementById('links').appendChild(i)
+document.getElementById('links').appendChild(t)
+document.getElementById('links').appendChild(document.createElement('br'))
+document.getElementById('links').appendChild(document.createElement('br'))
+}
+}
+
+class ContactInfo {
+constructor (name="",content=""){
+    let i = document.createElement('label')
+i.href ? i.href = content : console.log("e")
+const t = document.createElement('label')
+let displayContent = ''
+if(content.startsWith('http://')){
+displayContent = content.replace('http://','')
+}else if (content.startsWith('https://')){
+    displayContent = content.replace('https://','')
+}
+
+
+
+t.innerHTML = name + ': ' + displayContent + '<br>'
+document.getElementById('contact').appendChild(i)
+document.getElementById('contact').appendChild(t)
+}
+}
+
+const u = location.pathname.replace('/p/','').replace('/','')
+document.title = u + '\'s profile'
+
+document.getElementById('avatar').src = '/avatar/u/' + u
+
+fetch('/p/'+u+'/json').then(dd => {
+dd.json().then(d => {
+    if(d.profile.job){
+        d.profile.forHire ? document.getElementById('hire').innerHTML = d.profile.job + ' for hire' : document.getElementById('hire').innerHTML = d.profile.job
+    
+    }else{
+         document.getElementById('hire').style.display = 'none'
+    }
+document.getElementById('bio').innerHTML = d.profile.bio
+document.getElementById('u2').innerHTML = u
+d.profile.links.forEach(u => {new Link(u)})
+d.profile.contact.forEach(u => {new ContactInfo(u.name,u.content)})
+new Link('/p/' + u ,"Profile",'https://www.google.com/s2/favicons?domain=coolstone.ml')
+})
+})
+
+setInterval(() => {
+let a = document.getElementById('about').style
+let c = document.getElementById('contact').style
+let l = document.getElementById('links').style
+document.getElementById('u2').innerHTML = document.title.replace('\'s profile','')
+switch (location.hash.replace('#','')){
+case 'a':
+a.display = 'inline'
+c.display = 'none'
+l.display = 'none'
+document.title = u + '\'s profile'
+break
+
+case 'c':
+a.display = 'none'
+c.display = 'inline'
+l.display = 'none'
+document.title = u + '\'s contact info'
+break
+
+case 'l':
+a.display = 'none'
+c.display = 'none'
+l.display = 'inline'
+document.title = u + '\'s links'
+break
+
+default:
+a.display = 'inline'
+c.display = 'none'
+l.display = 'none'
+document.title = u + '\'s profile'
+break
+}
+}, 200)
+
+</script>
